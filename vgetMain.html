@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VGET - Financial Dashboard</title>
+    <meta name="theme-color" content="#020617">
+    <link rel="icon" type="image/png" href="static/vget-brand.png">
+    <link rel="apple-touch-icon" href="static/vget-brand.png">
+    <link rel="stylesheet" href="static/brand.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script src="static/theme.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#7B61FF',
+                        success: '#00B42A',
+                        warning: '#FF7D00',
+                        danger: '#F53F3F',
+                        purple: '#7B61FF',
+                        orange: '#FF7D00',
+                        teal: '#00B8B4',
+                        light: '#F2F3F5',
+                        dark: '#1D2129'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <script>
+        (function () {
+            if (window.VgetTheme) {
+                window.VgetTheme.initializeTheme();
+                return;
+            }
+
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+        })();
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .progress-ring {
+                transform: rotate(-90deg);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-inter text-dark transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+    <div id="auth-screen" class="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(22,93,255,0.16),_transparent_36%),radial-gradient(circle_at_bottom_right,_rgba(0,184,180,0.15),_transparent_34%)] transition-opacity duration-300 dark:bg-[radial-gradient(circle_at_top_left,_rgba(22,93,255,0.24),_transparent_34%),radial-gradient(circle_at_bottom_right,_rgba(0,184,180,0.16),_transparent_34%)]">
+        <div class="mx-auto flex min-h-screen max-w-7xl items-start px-4 py-6 sm:px-6 sm:py-10 lg:px-8 lg:py-12 xl:items-center">
+            <div class="grid w-full items-start gap-5 xl:grid-cols-[minmax(0,1.05fr)_minmax(420px,0.95fr)] xl:gap-6">
+                <section class="hidden rounded-[32px] border border-white/60 bg-white/80 p-8 shadow-[0_30px_80px_-40px_rgba(15,23,42,0.35)] backdrop-blur xl:block dark:border-slate-800/80 dark:bg-slate-900/70">
+                    <div class="flex items-start justify-between gap-6">
+                        <div class="flex items-center gap-4">
+                            <div class="brand-mark brand-mark--hero shrink-0" aria-hidden="true">
+                                <img src="static/vget-brand.png" alt="" class="brand-mark__image" decoding="async">
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.32em] text-teal-600 dark:text-teal-300">Premium Finance</p>
+                                <h1 class="mt-2 text-4xl font-semibold tracking-[0.24em] text-slate-900 dark:text-white">VGET</h1>
+                            </div>
+                        </div>
+                        <span class="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300">Secure Access</span>
+                    </div>
+
+                    <div class="mt-12 max-w-2xl">
+                        <p class="text-sm uppercase tracking-[0.28em] text-primary">Money, Designed With Intention</p>
+                        <h2 class="mt-4 text-5xl font-semibold leading-tight text-slate-900 dark:text-white">A private finance workspace that feels sharp, calm, and expensive.</h2>
+                        <p class="mt-5 max-w-xl text-base text-slate-600 dark:text-slate-300">Log in to manage budgeting, planning, goals, and bills from one polished dashboard. The experience stays fast, clear, and focused from the first click.</p>
+                    </div>
+
+                    <div class="mt-10 grid gap-4 md:grid-cols-3">
+                        <div class="rounded-3xl border border-slate-200/70 bg-white/85 p-5 dark:border-slate-800 dark:bg-slate-950/50">
+                            <p class="text-xs uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Cashflow</p>
+                            <p class="mt-3 text-xl font-semibold dark:text-white">Live totals</p>
+                            <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Income and expenses update instantly after every entry.</p>
+                        </div>
+                        <div class="rounded-3xl border border-slate-200/70 bg-white/85 p-5 dark:border-slate-800 dark:bg-slate-950/50">
+                            <p class="text-xs uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Planning</p>
+                            <p class="mt-3 text-xl font-semibold dark:text-white">Real structure</p>
+                            <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Budgets, goals, and bill reminders stay connected to the same backend.</p>
+                        </div>
+                        <div class="rounded-3xl border border-slate-200/70 bg-white/85 p-5 dark:border-slate-800 dark:bg-slate-950/50">
+                            <p class="text-xs uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">Control</p>
+                            <p class="mt-3 text-xl font-semibold dark:text-white">Private access</p>
+                            <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Your dashboard stays locked until the correct credentials are provided.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="relative mx-auto w-full max-w-[560px] overflow-hidden rounded-[32px] border border-white/60 bg-white/92 p-5 shadow-[0_30px_80px_-40px_rgba(15,23,42,0.35)] transition-transform duration-300 backdrop-blur dark:border-slate-800/80 dark:bg-slate-900/90 sm:p-7 lg:p-8 xl:max-w-none">
+                    <div class="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent"></div>
+                    <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="brand-mark brand-mark--panel shrink-0" aria-hidden="true">
+                                <img src="static/vget-brand.png" alt="" class="brand-mark__image" decoding="async">
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-[0.24em] text-teal-600 dark:text-teal-300 sm:text-xs sm:tracking-[0.3em]">Signature Access</p>
+                                <h2 class="mt-2 text-2xl font-semibold tracking-[0.12em] text-slate-900 dark:text-white sm:text-3xl sm:tracking-[0.18em]">VGET</h2>
+                            </div>
+                        </div>
+                        <span class="self-start rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">Login</span>
+                    </div>
+
+                    <div class="mt-8 sm:mt-10">
+                        <p class="text-xs uppercase tracking-[0.2em] text-primary sm:text-sm sm:tracking-[0.24em]">Welcome Back</p>
+                        <h3 class="mt-3 text-2xl font-semibold leading-tight text-slate-900 dark:text-white sm:text-3xl">Sign in to continue</h3>
+                        <p class="mt-3 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">Use your account to open the dashboard. Validation, error feedback, and password visibility all happen instantly without reloading the page.</p>
+                    </div>
+
+                    <div id="login-success" class="mt-6 hidden rounded-2xl border border-emerald-300/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:border-emerald-500/30 dark:text-emerald-300"></div>
+
+                    <form id="login-form" class="mt-6 space-y-5" novalidate>
+                        <label class="block space-y-2">
+                            <span class="text-sm font-medium text-slate-800 dark:text-slate-100">Email address</span>
+                            <input id="login-email" type="email" autocomplete="username" placeholder="name@example.com" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition duration-200 focus:-translate-y-0.5 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500">
+                            <span id="login-email-error" class="min-h-[1.25rem] text-xs text-danger"></span>
+                        </label>
+
+                        <label class="block space-y-2">
+                            <span class="text-sm font-medium text-slate-800 dark:text-slate-100">Password</span>
+                            <div class="relative">
+                                <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 pr-12 text-sm text-gray-700 transition duration-200 focus:-translate-y-0.5 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500">
+                                <button id="login-password-toggle" type="button" aria-label="Show password" aria-pressed="false" class="absolute inset-y-0 right-0 inline-flex w-12 items-center justify-center text-gray-400 transition-colors hover:text-primary dark:text-slate-400 dark:hover:text-sky-300">
+                                    <i id="login-password-icon" class="fa fa-eye"></i>
+                                </button>
+                            </div>
+                            <span id="login-password-error" class="min-h-[1.25rem] text-xs text-danger"></span>
+                        </label>
+
+                        <div id="login-feedback" class="hidden rounded-2xl border px-4 py-3 text-sm"></div>
+
+                        <button id="login-submit" type="submit" disabled class="inline-flex w-full items-center justify-center rounded-2xl bg-slate-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-55 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100">
+                            Log In
+                        </button>
+                    </form>
+
+                    <div class="mt-6 rounded-3xl border border-emerald-400/20 bg-emerald-500/10 p-4 sm:p-5 dark:border-emerald-500/20">
+                        <p class="text-xs uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-300">Demo Credentials</p>
+                        <div class="mt-3 space-y-1 text-sm text-slate-600 dark:text-slate-300">
+                            <p>Email: <span class="font-medium text-slate-900 dark:text-white">vinsu@gmail.com</span></p>
+                            <p>Password: <span class="font-medium text-slate-900 dark:text-white">12345</span></p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-shell" class="hidden min-h-screen bg-gray-50 opacity-0 transition-all duration-300 dark:bg-slate-950 lg:flex">
+        <aside class="bg-white shadow-md transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none lg:flex lg:w-64 lg:flex-col lg:border-r">
+            <div class="flex items-center gap-2 border-b px-4 py-4 transition-colors duration-300 dark:border-slate-800 sm:px-5">
+                <div class="brand-mark brand-mark--sidebar shrink-0" aria-hidden="true">
+                    <img src="static/vget-brand.png" alt="" class="brand-mark__image" decoding="async">
+                </div>
+                <h1 class="text-xl font-bold tracking-[0.18em] dark:text-white">VGET</h1>
+            </div>
+
+            <nav class="scrollbar-hide overflow-x-auto lg:flex-1 lg:py-4">
+                <ul class="flex gap-1 px-3 py-3 lg:flex-col lg:px-3 lg:py-0">
+                    <li class="min-w-max lg:min-w-0">
+                        <a href="#dashboard" data-nav-item data-view="dashboard" class="flex items-center gap-3 rounded-lg bg-light px-4 py-3 font-medium text-primary transition-colors duration-300 dark:bg-slate-800 dark:text-sky-300">
+                            <i class="fa fa-tachometer w-5 text-center"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="min-w-max lg:min-w-0">
+                        <a href="#statistics" data-nav-item data-view="statistics" class="flex items-center gap-3 rounded-lg px-4 py-3 text-gray-600 transition-colors hover:bg-light hover:text-primary dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-sky-300">
+                            <i class="fa fa-bar-chart w-5 text-center"></i>
+                            <span>Statistics</span>
+                        </a>
+                    </li>
+                    <li class="min-w-max lg:min-w-0">
+                        <a href="#planning" data-nav-item data-view="planning" class="flex items-center gap-3 rounded-lg px-4 py-3 text-gray-600 transition-colors hover:bg-light hover:text-primary dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-sky-300">
+                            <i class="fa fa-calendar-check-o w-5 text-center"></i>
+                            <span>Planning</span>
+                        </a>
+                    </li>
+                    <li class="min-w-max lg:min-w-0">
+                        <a href="#goals" data-nav-item data-view="goals" class="flex items-center gap-3 rounded-lg px-4 py-3 text-gray-600 transition-colors hover:bg-light hover:text-primary dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-sky-300">
+                            <i class="fa fa-list-alt w-5 text-center"></i>
+                            <span>Goals</span>
+                        </a>
+                    </li>
+                    <li class="min-w-max lg:min-w-0">
+                        <a href="#bills" data-nav-item data-view="bills" class="flex items-center gap-3 rounded-lg px-4 py-3 text-gray-600 transition-colors hover:bg-light hover:text-primary dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-sky-300">
+                            <i class="fa fa-file-text w-5 text-center"></i>
+                            <span>Bills</span>
+                        </a>
+                    </li>
+                    <li class="min-w-max lg:min-w-0">
+                        <a href="#settings" data-nav-item data-view="settings" class="flex items-center gap-3 rounded-lg px-4 py-3 text-gray-600 transition-colors hover:bg-light hover:text-primary dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-sky-300">
+                            <i class="fa fa-cog w-5 text-center"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="border-t px-3 py-3 transition-colors duration-300 dark:border-slate-800 lg:p-4">
+                <button id="logout-button" type="button" class="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-gray-600 transition-colors hover:bg-light hover:text-primary dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-sky-300">
+                    <i class="fa fa-sign-out w-5 text-center"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-auto p-4 sm:p-6 lg:p-8">
+            <div class="mx-auto max-w-7xl space-y-6">
+                <header class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                    <div>
+                        <p id="page-kicker" class="text-sm text-gray-500 dark:text-slate-400">Financial Workspace</p>
+                        <h2 id="page-title" class="text-2xl font-semibold text-dark dark:text-white">Welcome to VGET</h2>
+                    </div>
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+                        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors duration-300 hover:bg-gray-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
+                            <i id="theme-icon" class="fa fa-moon-o"></i>
+                            <span id="theme-label">Dark</span>
+                        </button>
+                        <div class="relative w-full sm:w-64">
+                            <input type="text" placeholder="Search" class="w-full rounded-lg border border-gray-200 bg-white py-2.5 pl-10 pr-4 text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500">
+                            <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500"></i>
+                        </div>
+                        <div id="user-avatar" class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 text-sm font-semibold text-gray-600 transition-colors duration-300 dark:bg-slate-800 dark:text-slate-200">
+                            <span id="user-avatar-text">U</span>
+                        </div>
+                    </div>
+                </header>
+
+                <div data-view-panel="dashboard" class="space-y-6">
+                    <section class="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)]">
+                        <div class="rounded-3xl bg-white p-6 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <p class="text-sm uppercase tracking-[0.24em] text-primary">Quick Start</p>
+                            <h3 class="mt-3 text-3xl font-semibold dark:text-white">Track cashflow, goals, and bills</h3>
+                            <p class="mt-3 max-w-2xl text-sm text-gray-500 dark:text-slate-400">Record income and expenses, then manage goals, plans, and bills from the same workspace. Every update syncs with the Flask backend and SQLite database.</p>
+                            <div class="mt-6 flex flex-wrap gap-3">
+                                <button type="button" data-open-form="income" class="inline-flex items-center gap-2 rounded-2xl bg-green-600 px-4 py-3 text-sm font-medium text-white">
+                                    <i class="fa fa-arrow-down"></i>
+                                    <span>Add Income</span>
+                                </button>
+                                <button type="button" data-open-form="expense" class="inline-flex items-center gap-2 rounded-2xl bg-warning px-4 py-3 text-sm font-medium text-white">
+                                    <i class="fa fa-arrow-up"></i>
+                                    <span>Add Expense</span>
+                                </button>
+                                <button type="button" data-open-form="bill" class="inline-flex items-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-medium text-white">
+                                    <i class="fa fa-file-text-o"></i>
+                                    <span>Add Bill</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="rounded-3xl bg-white p-6 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <p class="text-sm font-medium text-gray-500 dark:text-slate-400">Workspace Status</p>
+                            <div class="mt-5 grid grid-cols-2 gap-3">
+                                <div class="rounded-2xl bg-gray-50 p-4 transition-colors duration-300 dark:bg-slate-800">
+                                    <p class="text-xs uppercase tracking-[0.18em] text-gray-400 dark:text-slate-500">Goals</p>
+                                    <p id="dashboard-goal-count" class="mt-3 text-2xl font-bold dark:text-white">0</p>
+                                </div>
+                                <div class="rounded-2xl bg-gray-50 p-4 transition-colors duration-300 dark:bg-slate-800">
+                                    <p class="text-xs uppercase tracking-[0.18em] text-gray-400 dark:text-slate-500">Entries</p>
+                                    <p id="dashboard-transaction-count" class="mt-3 text-2xl font-bold dark:text-white">0</p>
+                                </div>
+                            </div>
+                            <div class="mt-4 rounded-2xl bg-primary/10 p-4 text-primary dark:bg-primary/15">
+                                <p class="text-sm font-medium">Next best step</p>
+                                <p id="dashboard-onboarding-note" class="mt-1 text-sm">Add an income or expense to start building your financial history.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="space-y-4">
+                        <h3 class="text-sm font-medium text-gray-500 dark:text-slate-400">Analytic Overview <span class="ml-2 text-xs text-gray-400 dark:text-slate-500">This month</span></h3>
+                        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+                            <div class="rounded-xl bg-white p-4 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none sm:p-5">
+                                <div class="mb-2 flex items-center justify-between gap-3">
+                                    <span class="text-sm text-gray-500 dark:text-slate-400">Total Balance</span>
+                                    <div class="relative h-12 w-12">
+                                        <svg class="progress-ring h-full w-full" viewBox="0 0 36 36">
+                                            <path class="fill-none stroke-2 stroke-gray-200 dark:stroke-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                            <path id="total-balance-progress" class="fill-none stroke-2 stroke-teal" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                        </svg>
+                                        <span id="total-balance-progress-label" class="absolute inset-0 flex items-center justify-center text-xs font-medium">0%</span>
+                                    </div>
+                                </div>
+                                <p id="total-balance-value" class="text-2xl font-bold dark:text-white">PHP 0.00</p>
+                                <p id="total-balance-note" class="mt-1 text-xs text-gray-500 dark:text-slate-400">No balance yet</p>
+                            </div>
+
+                            <div class="rounded-xl bg-white p-4 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none sm:p-5">
+                                <div class="mb-2 flex items-center justify-between gap-3">
+                                    <span class="text-sm text-gray-500 dark:text-slate-400">Bills to Pay</span>
+                                    <div class="relative h-12 w-12">
+                                        <svg class="progress-ring h-full w-full" viewBox="0 0 36 36">
+                                            <path class="fill-none stroke-2 stroke-gray-200 dark:stroke-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                            <path id="bills-progress" class="fill-none stroke-2 stroke-warning" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                        </svg>
+                                        <span id="bills-progress-label" class="absolute inset-0 flex items-center justify-center text-xs font-medium">0%</span>
+                                    </div>
+                                </div>
+                                <p id="bills-value" class="text-2xl font-bold dark:text-white">PHP 0.00</p>
+                                <p id="bills-note" class="mt-1 text-xs text-gray-500 dark:text-slate-400">Bill tracking will appear here later</p>
+                            </div>
+
+                            <div class="rounded-xl bg-white p-4 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none sm:p-5">
+                                <div class="mb-2 flex items-center justify-between gap-3">
+                                    <span class="text-sm text-gray-500 dark:text-slate-400">Total Savings</span>
+                                    <div class="relative h-12 w-12">
+                                        <svg class="progress-ring h-full w-full" viewBox="0 0 36 36">
+                                            <path class="fill-none stroke-2 stroke-gray-200 dark:stroke-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                            <path id="savings-progress" class="fill-none stroke-2 stroke-secondary" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                        </svg>
+                                        <span id="savings-progress-label" class="absolute inset-0 flex items-center justify-center text-xs font-medium">0%</span>
+                                    </div>
+                                </div>
+                                <p id="savings-value" class="text-2xl font-bold dark:text-white">PHP 0.00</p>
+                                <p id="savings-note" class="mt-1 text-xs text-gray-500 dark:text-slate-400">Start saving when you are ready</p>
+                            </div>
+
+                            <div class="rounded-xl bg-white p-4 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none sm:p-5">
+                                <div class="mb-2 flex items-center justify-between gap-3">
+                                    <span class="text-sm text-gray-500 dark:text-slate-400">Net Worth</span>
+                                    <div class="relative h-12 w-12">
+                                        <svg class="progress-ring h-full w-full" viewBox="0 0 36 36">
+                                            <path class="fill-none stroke-2 stroke-gray-200 dark:stroke-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                            <path id="net-worth-progress" class="fill-none stroke-2 stroke-danger" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                        </svg>
+                                        <span id="net-worth-progress-label" class="absolute inset-0 flex items-center justify-center text-xs font-medium">0%</span>
+                                    </div>
+                                </div>
+                                <p id="net-worth-value" class="text-2xl font-bold dark:text-white">PHP 0.00</p>
+                                <p id="net-worth-note" class="mt-1 text-xs text-gray-500 dark:text-slate-400">Your summary starts at zero</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="grid grid-cols-1 gap-4 xl:grid-cols-3">
+                        <div class="rounded-xl bg-white p-4 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none sm:p-5 xl:col-span-2">
+                            <div class="mb-4 flex items-center justify-between">
+                                <h3 class="text-sm font-medium text-gray-500 dark:text-slate-400">Planning Snapshot</h3>
+                                <span id="dashboard-plan-count-badge" class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 transition-colors duration-300 dark:bg-slate-800 dark:text-slate-300">0 plans</span>
+                            </div>
+                            <div class="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+                                <div class="rounded-lg bg-gray-50 p-4 transition-colors duration-300 dark:bg-slate-800">
+                                    <p class="mb-1 text-sm text-gray-500 dark:text-slate-400">This Week Income</p>
+                                    <p class="flex items-center gap-2 text-lg font-bold text-green-600">
+                                        <i class="fa fa-arrow-up"></i>
+                                        <span id="weekly-income-value">PHP 0.00</span>
+                                    </p>
+                                    <p class="mb-1 mt-4 text-sm text-gray-500 dark:text-slate-400">This Week Spending</p>
+                                    <p class="flex items-center gap-2 text-lg font-bold text-red-600">
+                                        <i class="fa fa-arrow-down"></i>
+                                        <span id="weekly-spending-value">PHP 0.00</span>
+                                    </p>
+                                    <p id="weekly-summary-note" class="mt-4 text-xs text-gray-500 dark:text-slate-400">Your first income and expenses will appear here.</p>
+                                </div>
+                                <div id="dashboard-focus-list" class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                    <div id="dashboard-focus-empty-state" class="rounded-lg border border-dashed border-gray-200 p-4 text-sm text-gray-500 transition-colors duration-300 dark:border-slate-700 dark:text-slate-400">
+                                        Create your first planning category to map out upcoming spending.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-white p-4 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none sm:p-5">
+                            <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+                                <h3 class="text-sm font-medium text-gray-500 dark:text-slate-400">Top Spending Categories</h3>
+                                <div class="flex gap-2 text-xs">
+                                    <button type="button" class="rounded bg-light px-2 py-1 text-gray-600 transition-colors duration-300 dark:bg-slate-800 dark:text-slate-300">Income</button>
+                                    <button type="button" class="rounded bg-primary px-2 py-1 text-white">Expenses</button>
+                                </div>
+                            </div>
+                            <div class="mb-4 flex items-center justify-center">
+                                <div class="relative h-28 w-28">
+                                    <svg class="progress-ring h-full w-full" viewBox="0 0 36 36">
+                                        <path class="fill-none stroke-2 stroke-gray-200 dark:stroke-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                        <path id="spending-arc-0" class="fill-none stroke-2 stroke-primary" stroke-dasharray="0, 100" stroke-dashoffset="0" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                        <path id="spending-arc-1" class="fill-none stroke-2 stroke-warning" stroke-dasharray="0, 100" stroke-dashoffset="0" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                        <path id="spending-arc-2" class="fill-none stroke-2 stroke-danger" stroke-dasharray="0, 100" stroke-dashoffset="0" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                        <path id="spending-arc-3" class="fill-none stroke-2 stroke-teal" stroke-dasharray="0, 100" stroke-dashoffset="0" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                                    </svg>
+                                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                        <span id="spending-total-value" class="text-lg font-bold dark:text-white">PHP 0.00</span>
+                                        <span class="text-xs text-gray-500 dark:text-slate-400">Total</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="spending-categories-list" class="space-y-3">
+                                <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-slate-400">
+                                    <div class="h-3 w-3 rounded-full bg-gray-300 dark:bg-slate-700"></div>
+                                    <span>No expense categories yet</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="rounded-xl bg-white p-4 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none sm:p-5">
+                        <div class="mb-4 flex items-center justify-between gap-3">
+                            <h3 class="text-sm font-medium text-gray-500 dark:text-slate-400">Recent Transactions</h3>
+                            <button id="recent-transactions-view-all" type="button" class="text-xs text-primary">View All</button>
+                        </div>
+                        <div class="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+                            <table class="w-full min-w-[640px] text-sm">
+                                <thead>
+                                    <tr class="border-b text-gray-500 dark:border-slate-800 dark:text-slate-400">
+                                        <th class="py-2 pr-4 text-left font-medium">Name</th>
+                                        <th class="py-2 pr-4 text-left font-medium">Date</th>
+                                        <th class="py-2 pr-4 text-left font-medium">Amount</th>
+                                        <th class="py-2 text-left font-medium">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-transactions-body">
+                                    <tr>
+                                        <td colspan="4" class="py-10 text-center text-sm text-gray-500 dark:text-slate-400">
+                                            No transactions yet. Your first income or expense will appear here.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <div data-view-panel="statistics" class="hidden space-y-6">
+                    <section class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <p class="text-sm text-gray-500 dark:text-slate-400">Monthly Income</p>
+                            <p id="statistics-monthly-income" class="mt-3 text-3xl font-bold dark:text-white">PHP 0.00</p>
+                            <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">Track income streams once transactions start.</p>
+                        </div>
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <p class="text-sm text-gray-500 dark:text-slate-400">Monthly Spending</p>
+                            <p id="statistics-monthly-expense" class="mt-3 text-3xl font-bold dark:text-white">PHP 0.00</p>
+                            <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">Compare this against your planned budget.</p>
+                        </div>
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <p class="text-sm text-gray-500 dark:text-slate-400">Savings Rate</p>
+                            <p id="statistics-savings-rate" class="mt-3 text-3xl font-bold dark:text-white">0%</p>
+                            <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">A quick view of how much you keep each month.</p>
+                        </div>
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <p class="text-sm text-gray-500 dark:text-slate-400">Avg. Transaction</p>
+                            <p id="statistics-average-transaction" class="mt-3 text-3xl font-bold dark:text-white">PHP 0.00</p>
+                            <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">This will update automatically from your data.</p>
+                        </div>
+                    </section>
+
+                    <section class="grid grid-cols-1 gap-4 xl:grid-cols-3">
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none xl:col-span-2">
+                            <div class="mb-6 flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold dark:text-white">Cashflow Trend</h3>
+                                    <p class="text-sm text-gray-500 dark:text-slate-400">A simple monthly view of income versus spending.</p>
+                                </div>
+                                <span class="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">This Quarter</span>
+                            </div>
+                            <div class="flex h-72 items-end gap-3 rounded-2xl bg-gray-50 p-4 dark:bg-slate-800">
+                                <div class="flex flex-1 flex-col items-center gap-3">
+                                    <div class="flex w-full items-end gap-1">
+                                        <div id="cashflow-income-0" class="h-16 flex-1 rounded-t bg-primary/25"></div>
+                                        <div id="cashflow-expense-0" class="h-8 flex-1 rounded-t bg-warning/30"></div>
+                                    </div>
+                                    <span id="cashflow-label-0" class="text-xs text-gray-500 dark:text-slate-400">Jan</span>
+                                </div>
+                                <div class="flex flex-1 flex-col items-center gap-3">
+                                    <div class="flex w-full items-end gap-1">
+                                        <div id="cashflow-income-1" class="h-24 flex-1 rounded-t bg-primary/25"></div>
+                                        <div id="cashflow-expense-1" class="h-12 flex-1 rounded-t bg-warning/30"></div>
+                                    </div>
+                                    <span id="cashflow-label-1" class="text-xs text-gray-500 dark:text-slate-400">Feb</span>
+                                </div>
+                                <div class="flex flex-1 flex-col items-center gap-3">
+                                    <div class="flex w-full items-end gap-1">
+                                        <div id="cashflow-income-2" class="h-20 flex-1 rounded-t bg-primary/25"></div>
+                                        <div id="cashflow-expense-2" class="h-14 flex-1 rounded-t bg-warning/30"></div>
+                                    </div>
+                                    <span id="cashflow-label-2" class="text-xs text-gray-500 dark:text-slate-400">Mar</span>
+                                </div>
+                                <div class="flex flex-1 flex-col items-center gap-3">
+                                    <div class="flex w-full items-end gap-1">
+                                        <div id="cashflow-income-3" class="h-28 flex-1 rounded-t bg-primary/25"></div>
+                                        <div id="cashflow-expense-3" class="h-10 flex-1 rounded-t bg-warning/30"></div>
+                                    </div>
+                                    <span id="cashflow-label-3" class="text-xs text-gray-500 dark:text-slate-400">Apr</span>
+                                </div>
+                                <div class="flex flex-1 flex-col items-center gap-3">
+                                    <div class="flex w-full items-end gap-1">
+                                        <div id="cashflow-income-4" class="h-10 flex-1 rounded-t bg-primary/25"></div>
+                                        <div id="cashflow-expense-4" class="h-6 flex-1 rounded-t bg-warning/30"></div>
+                                    </div>
+                                    <span id="cashflow-label-4" class="text-xs text-gray-500 dark:text-slate-400">May</span>
+                                </div>
+                                <div class="flex flex-1 flex-col items-center gap-3">
+                                    <div class="flex w-full items-end gap-1">
+                                        <div id="cashflow-income-5" class="h-14 flex-1 rounded-t bg-primary/25"></div>
+                                        <div id="cashflow-expense-5" class="h-7 flex-1 rounded-t bg-warning/30"></div>
+                                    </div>
+                                    <span id="cashflow-label-5" class="text-xs text-gray-500 dark:text-slate-400">Jun</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex gap-4 text-xs text-gray-500 dark:text-slate-400">
+                                <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-primary"></span>Income</span>
+                                <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-warning"></span>Expenses</span>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <div class="mb-6">
+                                <h3 class="text-lg font-semibold dark:text-white">Spending Mix</h3>
+                                <p class="text-sm text-gray-500 dark:text-slate-400">Where your money goes, once you start tracking.</p>
+                            </div>
+                            <div class="space-y-5">
+                                <div>
+                                    <div class="mb-2 flex items-center justify-between text-sm">
+                                        <span class="dark:text-slate-300">Essentials</span>
+                                        <span id="spending-mix-label-0" class="text-gray-500 dark:text-slate-400">0%</span>
+                                    </div>
+                                    <div class="h-2 rounded-full bg-gray-100 dark:bg-slate-800">
+                                        <div id="spending-mix-bar-0" class="h-2 w-0 rounded-full bg-primary"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="mb-2 flex items-center justify-between text-sm">
+                                        <span class="dark:text-slate-300">Lifestyle</span>
+                                        <span id="spending-mix-label-1" class="text-gray-500 dark:text-slate-400">0%</span>
+                                    </div>
+                                    <div class="h-2 rounded-full bg-gray-100 dark:bg-slate-800">
+                                        <div id="spending-mix-bar-1" class="h-2 w-0 rounded-full bg-warning"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="mb-2 flex items-center justify-between text-sm">
+                                        <span class="dark:text-slate-300">Bills</span>
+                                        <span id="spending-mix-label-2" class="text-gray-500 dark:text-slate-400">0%</span>
+                                    </div>
+                                    <div class="h-2 rounded-full bg-gray-100 dark:bg-slate-800">
+                                        <div id="spending-mix-bar-2" class="h-2 w-0 rounded-full bg-danger"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="mb-2 flex items-center justify-between text-sm">
+                                        <span class="dark:text-slate-300">Savings</span>
+                                        <span id="spending-mix-label-3" class="text-gray-500 dark:text-slate-400">0%</span>
+                                    </div>
+                                    <div class="h-2 rounded-full bg-gray-100 dark:bg-slate-800">
+                                        <div id="spending-mix-bar-3" class="h-2 w-0 rounded-full bg-teal"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <div class="mb-4 flex items-center justify-between">
+                                <h3 class="text-lg font-semibold dark:text-white">Report Snapshots</h3>
+                                <button class="rounded-lg bg-light px-3 py-2 text-xs text-gray-700 dark:bg-slate-800 dark:text-slate-200">Generate PDF</button>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between rounded-xl bg-gray-50 px-4 py-3 dark:bg-slate-800">
+                                    <div>
+                                        <p class="font-medium dark:text-white">Monthly Summary</p>
+                                        <p class="text-xs text-gray-500 dark:text-slate-400">Income, expenses, and savings in one page</p>
+                                    </div>
+                                    <i class="fa fa-file-pdf-o text-primary"></i>
+                                </div>
+                                <div class="flex items-center justify-between rounded-xl bg-gray-50 px-4 py-3 dark:bg-slate-800">
+                                    <div>
+                                        <p class="font-medium dark:text-white">Category Breakdown</p>
+                                        <p class="text-xs text-gray-500 dark:text-slate-400">See your biggest spending categories</p>
+                                    </div>
+                                    <i class="fa fa-pie-chart text-warning"></i>
+                                </div>
+                                <div class="flex items-center justify-between rounded-xl bg-gray-50 px-4 py-3 dark:bg-slate-800">
+                                    <div>
+                                        <p class="font-medium dark:text-white">Year-to-Date Report</p>
+                                        <p class="text-xs text-gray-500 dark:text-slate-400">A higher-level view of your financial trend</p>
+                                    </div>
+                                    <i class="fa fa-line-chart text-teal"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <h3 class="text-lg font-semibold dark:text-white">Smart Insights</h3>
+                            <div class="mt-4 space-y-3">
+                                <div class="rounded-xl border border-dashed border-gray-200 p-4 dark:border-slate-700">
+                                    <p class="font-medium dark:text-white">No trends yet</p>
+                                    <p class="mt-1 text-sm text-gray-500 dark:text-slate-400">Once you add transactions, this page can highlight spending spikes, savings streaks, and weekly cashflow changes.</p>
+                                </div>
+                                <div class="rounded-xl bg-primary/10 p-4 text-primary dark:bg-primary/15">
+                                    <p class="font-medium">Suggested next feature</p>
+                                    <p class="mt-1 text-sm">Connect this screen to real transaction data after the add-income and add-expense forms are built.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div data-view-panel="planning" class="hidden space-y-6">
+                    <section class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <p class="text-sm text-gray-500 dark:text-slate-400">Planned Total</p>
+                            <p id="planning-total-planned" class="mt-3 text-3xl font-bold dark:text-white">PHP 0.00</p>
+                            <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">The total value of every planning category you have created.</p>
+                        </div>
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <p class="text-sm text-gray-500 dark:text-slate-400">Active Categories</p>
+                            <p id="planning-active-count" class="mt-3 text-3xl font-bold dark:text-white">0</p>
+                            <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">Keep the list tight and focused so your plan stays useful.</p>
+                        </div>
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <p class="text-sm text-gray-500 dark:text-slate-400">Next Review</p>
+                            <p id="planning-next-review" class="mt-3 text-3xl font-bold dark:text-white">Not Set</p>
+                            <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">Schedule reviews so planned amounts stay realistic.</p>
+                        </div>
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <p class="text-sm text-gray-500 dark:text-slate-400">Average Planned</p>
+                            <p id="planning-average-planned" class="mt-3 text-3xl font-bold dark:text-white">PHP 0.00</p>
+                            <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">A quick way to gauge the size of each active category.</p>
+                        </div>
+                    </section>
+
+                    <section class="grid grid-cols-1 gap-4 xl:grid-cols-3">
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none xl:col-span-2">
+                            <div class="mb-5 flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold dark:text-white">Budget Planner</h3>
+                                    <p class="text-sm text-gray-500 dark:text-slate-400">A planning workspace for categories before expenses happen.</p>
+                                </div>
+                                <button id="planning-create-button" type="button" data-open-form="plan" class="rounded-lg bg-primary px-3 py-2 text-xs font-medium text-white">Add Category</button>
+                            </div>
+                            <div class="overflow-hidden rounded-2xl border border-gray-100 dark:border-slate-800">
+                                <div class="grid grid-cols-[1.2fr_0.8fr_0.8fr] bg-gray-50 px-4 py-3 text-xs font-medium uppercase tracking-[0.18em] text-gray-500 dark:bg-slate-800 dark:text-slate-400">
+                                    <span>Category</span>
+                                    <span>Planned</span>
+                                    <span>Actual</span>
+                                </div>
+                                <div id="planning-list" class="divide-y divide-gray-100 dark:divide-slate-800">
+                                    <div class="px-4 py-6 text-sm text-gray-500 dark:text-slate-400">
+                                        No planning categories yet. Add one to start comparing planned and actual amounts.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <h3 class="text-lg font-semibold dark:text-white">Upcoming Milestones</h3>
+                            <div id="planning-milestones-list" class="mt-4 space-y-3">
+                                <div class="rounded-xl bg-gray-50 p-4 dark:bg-slate-800">
+                                    <p class="font-medium dark:text-white">No milestones yet</p>
+                                    <p class="mt-1 text-sm text-gray-500 dark:text-slate-400">Review dates from your planning categories will appear here.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                        <div class="mb-5 flex items-center justify-between">
+                            <h3 class="text-lg font-semibold dark:text-white">Weekly Plan Board</h3>
+                            <button id="planning-board-button" type="button" data-open-form="plan" class="rounded-lg bg-light px-3 py-2 text-xs text-gray-700 dark:bg-slate-800 dark:text-slate-200">Schedule Review</button>
+                        </div>
+                        <div id="planning-board-list" class="grid grid-cols-1 gap-4 lg:grid-cols-4">
+                            <div class="rounded-xl bg-gray-50 p-4 dark:bg-slate-800">
+                                <p class="text-sm font-medium dark:text-white">No board items yet</p>
+                                <p class="mt-2 text-sm text-gray-500 dark:text-slate-400">Your next four review reminders will appear here once planning entries exist.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div data-view-panel="goals" class="hidden space-y-6">
+                    <section class="rounded-3xl bg-gradient-to-br from-primary via-secondary to-teal p-6 text-white shadow-sm">
+                        <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                            <div class="max-w-2xl">
+                                <p class="text-sm uppercase tracking-[0.25em] text-white/70">Goals Studio</p>
+                                <h3 class="mt-2 text-3xl font-semibold">Turn future plans into visible targets</h3>
+                                <p class="mt-3 text-sm text-white/80">This section can hold savings goals, debt payoff milestones, travel funds, and custom trackers with clear progress.</p>
+                            </div>
+                            <button id="goals-create-button" type="button" data-open-form="goal" class="rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-primary">Create New Goal</button>
+                        </div>
+                    </section>
+
+                    <section id="goals-list" class="grid grid-cols-1 gap-4 xl:grid-cols-3">
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none xl:col-span-3">
+                            <p class="text-sm text-gray-500 dark:text-slate-400">No goals yet. Create one to start tracking target amounts and progress.</p>
+                        </div>
+                    </section>
+
+                    <section class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <h3 class="text-lg font-semibold dark:text-white">Goal Timeline</h3>
+                            <div id="goals-timeline-list" class="mt-4 space-y-4">
+                                <div class="flex gap-4">
+                                    <div class="mt-1 h-3 w-3 rounded-full bg-primary"></div>
+                                    <div>
+                                        <p class="font-medium dark:text-white">No goal milestones yet</p>
+                                        <p class="text-sm text-gray-500 dark:text-slate-400">Target dates and progress highlights will appear here.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <h3 class="text-lg font-semibold dark:text-white">Goal Templates</h3>
+                            <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <div class="rounded-xl bg-gray-50 p-4 dark:bg-slate-800">
+                                    <p class="font-medium dark:text-white">Emergency Buffer</p>
+                                    <p class="mt-1 text-sm text-gray-500 dark:text-slate-400">3-6 months of essential expenses</p>
+                                </div>
+                                <div class="rounded-xl bg-gray-50 p-4 dark:bg-slate-800">
+                                    <p class="font-medium dark:text-white">Travel Plan</p>
+                                    <p class="mt-1 text-sm text-gray-500 dark:text-slate-400">Flights, hotels, and spending money</p>
+                                </div>
+                                <div class="rounded-xl bg-gray-50 p-4 dark:bg-slate-800">
+                                    <p class="font-medium dark:text-white">Debt Payoff</p>
+                                    <p class="mt-1 text-sm text-gray-500 dark:text-slate-400">Snowball or avalanche strategy</p>
+                                </div>
+                                <div class="rounded-xl bg-gray-50 p-4 dark:bg-slate-800">
+                                    <p class="font-medium dark:text-white">Big Purchase</p>
+                                    <p class="mt-1 text-sm text-gray-500 dark:text-slate-400">Car, gadget, appliance, or furniture</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div data-view-panel="bills" class="hidden space-y-6">
+                    <section class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <p class="text-sm text-gray-500 dark:text-slate-400">Upcoming This Month</p>
+                            <p id="bills-upcoming-total" class="mt-3 text-3xl font-bold dark:text-white">PHP 0.00</p>
+                            <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">Add due dates to start planning cash outflow</p>
+                        </div>
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <p class="text-sm text-gray-500 dark:text-slate-400">Paid This Month</p>
+                            <p id="bills-paid-count" class="mt-3 text-3xl font-bold dark:text-white">0 Bills</p>
+                            <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">Useful once recurring bills are tracked</p>
+                        </div>
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <p class="text-sm text-gray-500 dark:text-slate-400">Overdue</p>
+                            <p id="bills-overdue-count" class="mt-3 text-3xl font-bold dark:text-white">0</p>
+                            <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">Keep important dues from slipping</p>
+                        </div>
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <p class="text-sm text-gray-500 dark:text-slate-400">Autopay Enabled</p>
+                            <p id="bills-autopay-count" class="mt-3 text-3xl font-bold dark:text-white">0</p>
+                            <p class="mt-2 text-xs text-gray-500 dark:text-slate-400">Track which bills are automatic</p>
+                        </div>
+                    </section>
+
+                    <section class="grid grid-cols-1 gap-4 xl:grid-cols-3">
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none xl:col-span-2">
+                            <div class="mb-5 flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-lg font-semibold dark:text-white">Bills Calendar</h3>
+                                    <p class="text-sm text-gray-500 dark:text-slate-400">An example layout for recurring bills and reminder states.</p>
+                                </div>
+                                <button id="bills-create-button" type="button" data-open-form="bill" class="rounded-lg bg-primary px-3 py-2 text-xs font-medium text-white">Add Bill</button>
+                            </div>
+                            <div id="bills-list" class="space-y-3">
+                                <div class="rounded-xl border border-dashed border-gray-200 px-4 py-6 text-sm text-gray-500 dark:border-slate-700 dark:text-slate-400">
+                                    No bills yet. Add a bill to track due dates, status, and autopay.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <h3 class="text-lg font-semibold dark:text-white">Reminder Settings</h3>
+                            <div id="bills-reminder-list" class="mt-4 space-y-4">
+                                <div class="rounded-xl bg-gray-50 p-4 dark:bg-slate-800">
+                                    <p class="font-medium dark:text-white">No bill reminders yet</p>
+                                    <p class="mt-1 text-sm text-gray-500 dark:text-slate-400">This panel will summarize upcoming, overdue, and autopay bill states.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div data-view-panel="settings" class="hidden space-y-6">
+                    <section class="grid grid-cols-1 gap-4 xl:grid-cols-3">
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none xl:col-span-2">
+                            <div class="mb-5">
+                                <h3 class="text-lg font-semibold dark:text-white">Profile & Preferences</h3>
+                                <p class="text-sm text-gray-500 dark:text-slate-400">A clean settings layout for future account controls.</p>
+                            </div>
+                            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                                <label class="space-y-2">
+                                    <span class="text-sm font-medium dark:text-white">Display Name</span>
+                                    <input id="settings-display-name" type="text" value="New User" class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                                </label>
+                                <label class="space-y-2">
+                                    <span class="text-sm font-medium dark:text-white">Currency</span>
+                                    <select id="settings-currency" class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                                        <option value="PHP">PHP - Philippine Peso</option>
+                                    </select>
+                                </label>
+                                <label class="space-y-2">
+                                    <span class="text-sm font-medium dark:text-white">Starting Day of Week</span>
+                                    <select id="settings-week-start" class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                                        <option value="Monday">Monday</option>
+                                        <option value="Sunday">Sunday</option>
+                                    </select>
+                                </label>
+                                <label class="space-y-2">
+                                    <span class="text-sm font-medium dark:text-white">Default View</span>
+                                    <select id="settings-default-view" class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                                        <option value="dashboard">Dashboard</option>
+                                        <option value="statistics">Statistics</option>
+                                        <option value="planning">Planning</option>
+                                        <option value="goals">Goals</option>
+                                        <option value="bills">Bills</option>
+                                        <option value="settings">Settings</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="mt-5 flex justify-end">
+                                <button id="settings-save-button" type="button" class="rounded-xl bg-primary px-4 py-3 text-sm font-medium text-white">Save Changes</button>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <h3 class="text-lg font-semibold dark:text-white">Appearance</h3>
+                            <div class="mt-4 space-y-3">
+                                <div class="rounded-xl bg-gray-50 p-4 dark:bg-slate-800">
+                                    <p class="font-medium dark:text-white">Theme</p>
+                                    <p class="mt-1 text-sm text-gray-500 dark:text-slate-400">The header toggle already switches light and dark mode.</p>
+                                </div>
+                                <div class="rounded-xl bg-gray-50 p-4 dark:bg-slate-800">
+                                    <p class="font-medium dark:text-white">Accent Color</p>
+                                    <div class="mt-3 flex gap-2">
+                                        <span class="h-6 w-6 rounded-full bg-primary"></span>
+                                        <span class="h-6 w-6 rounded-full bg-teal"></span>
+                                        <span class="h-6 w-6 rounded-full bg-warning"></span>
+                                        <span class="h-6 w-6 rounded-full bg-secondary"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <h3 class="text-lg font-semibold dark:text-white">Notifications</h3>
+                            <div class="mt-4 space-y-3">
+                                <div class="flex items-center justify-between rounded-xl bg-gray-50 px-4 py-4 dark:bg-slate-800">
+                                    <div>
+                                        <p class="font-medium dark:text-white">Bill reminders</p>
+                                        <p class="text-sm text-gray-500 dark:text-slate-400">Get alerts before due dates</p>
+                                    </div>
+                                    <span id="settings-bill-reminders-toggle" role="button" tabindex="0" class="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">On</span>
+                                </div>
+                                <div class="flex items-center justify-between rounded-xl bg-gray-50 px-4 py-4 dark:bg-slate-800">
+                                    <div>
+                                        <p class="font-medium dark:text-white">Goal milestone alerts</p>
+                                        <p class="text-sm text-gray-500 dark:text-slate-400">Celebrate progress automatically</p>
+                                    </div>
+                                    <span id="settings-goal-alerts-toggle" role="button" tabindex="0" class="rounded-full bg-gray-200 px-3 py-1 text-xs font-medium text-gray-700 dark:bg-slate-700 dark:text-slate-200">Off</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-white p-5 shadow-sm transition-colors duration-300 dark:bg-slate-900 dark:shadow-none">
+                            <h3 class="text-lg font-semibold dark:text-white">Security</h3>
+                            <div class="mt-4 space-y-3">
+                                <div class="rounded-xl border border-gray-100 p-4 dark:border-slate-800">
+                                    <p class="font-medium dark:text-white">PIN or biometric lock</p>
+                                    <p class="mt-1 text-sm text-gray-500 dark:text-slate-400">Useful if you turn this into a private personal finance app.</p>
+                                </div>
+                                <div class="rounded-xl border border-gray-100 p-4 dark:border-slate-800">
+                                    <p class="font-medium dark:text-white">Backup & restore</p>
+                                    <p class="mt-1 text-sm text-gray-500 dark:text-slate-400">Later, you can export local data or sync it to a backend.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="recent-transactions-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/60 p-4">
+        <div class="w-full max-w-6xl rounded-3xl bg-white p-6 shadow-2xl transition-colors duration-300 dark:bg-slate-900 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <p class="text-sm uppercase tracking-[0.2em] text-primary">Recent Transactions</p>
+                    <h3 class="mt-2 text-2xl font-semibold dark:text-white">Full Transaction Preview</h3>
+                    <p id="recent-transactions-modal-summary" class="mt-2 text-sm text-gray-500 dark:text-slate-400">All saved income and expense entries appear here.</p>
+                </div>
+                <button id="close-recent-transactions-modal" type="button" class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors hover:bg-gray-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+
+            <div class="mt-6 max-h-[70vh] overflow-auto">
+                <table class="w-full min-w-[860px] text-sm">
+                    <thead>
+                        <tr class="border-b text-gray-500 dark:border-slate-800 dark:text-slate-400">
+                            <th class="py-3 pr-4 text-left font-medium">Name</th>
+                            <th class="py-3 pr-4 text-left font-medium">Date</th>
+                            <th class="py-3 pr-4 text-left font-medium">Amount</th>
+                            <th class="py-3 pr-4 text-left font-medium">Type</th>
+                            <th class="py-3 text-left font-medium">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-transactions-modal-body">
+                        <tr>
+                            <td colspan="5" class="py-10 text-center text-sm text-gray-500 dark:text-slate-400">
+                                No transactions yet. Your first income or expense will appear here.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="entry-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4">
+        <div id="entry-modal-panel" class="w-full max-w-2xl rounded-3xl bg-white p-6 shadow-2xl transition-colors duration-300 dark:bg-slate-900 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <p id="entry-modal-kicker" class="text-sm uppercase tracking-[0.2em] text-primary">New Entry</p>
+                    <h3 id="entry-modal-title" class="mt-2 text-2xl font-semibold dark:text-white">Add entry</h3>
+                    <p id="entry-modal-description" class="mt-2 text-sm text-gray-500 dark:text-slate-400">Create or update transactions, plans, goals, and bills from this modal.</p>
+                </div>
+                <button id="close-entry-modal" type="button" class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition-colors hover:bg-gray-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+
+            <div id="entry-form-error" class="mt-5 hidden rounded-2xl bg-danger/10 px-4 py-3 text-sm text-danger"></div>
+
+            <form id="entry-form" class="mt-6 space-y-5">
+                <input id="entry-kind" type="hidden" name="entry-kind" value="income">
+                <input id="entry-record-id" type="hidden" name="entry-record-id" value="">
+
+                <div id="transaction-fields" class="hidden grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <label class="space-y-2">
+                        <span class="text-sm font-medium dark:text-white">Amount</span>
+                        <input id="transaction-amount" type="number" min="0.01" step="0.01" placeholder="0.00" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500">
+                    </label>
+                    <label class="space-y-2">
+                        <span class="text-sm font-medium dark:text-white">Category</span>
+                        <select id="transaction-category" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"></select>
+                    </label>
+                    <label class="space-y-2">
+                        <span class="text-sm font-medium dark:text-white">Date</span>
+                        <input id="transaction-date" type="date" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                    </label>
+                    <label class="space-y-2 md:col-span-2">
+                        <span class="text-sm font-medium dark:text-white">Note</span>
+                        <textarea id="transaction-note" rows="3" placeholder="Optional details" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"></textarea>
+                    </label>
+                </div>
+
+                <div id="plan-fields" class="hidden grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <label class="space-y-2 md:col-span-2">
+                        <span class="text-sm font-medium dark:text-white">Category name</span>
+                        <input id="plan-name" type="text" placeholder="Needs" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500">
+                    </label>
+                    <label class="space-y-2">
+                        <span class="text-sm font-medium dark:text-white">Planned amount</span>
+                        <input id="plan-planned-amount" type="number" min="0.01" step="0.01" placeholder="0.00" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500">
+                    </label>
+                    <label class="space-y-2">
+                        <span class="text-sm font-medium dark:text-white">Actual amount</span>
+                        <input id="plan-actual-amount" type="number" min="0" step="0.01" placeholder="0.00" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500">
+                    </label>
+                    <label class="space-y-2">
+                        <span class="text-sm font-medium dark:text-white">Review date</span>
+                        <input id="plan-review-date" type="date" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                    </label>
+                    <label class="space-y-2 md:col-span-2">
+                        <span class="text-sm font-medium dark:text-white">Notes</span>
+                        <textarea id="plan-note" rows="3" placeholder="Optional details" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"></textarea>
+                    </label>
+                </div>
+
+                <div id="goal-fields" class="hidden grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <label class="space-y-2 md:col-span-2">
+                        <span class="text-sm font-medium dark:text-white">Goal title</span>
+                        <input id="goal-title" type="text" placeholder="Emergency Fund" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500">
+                    </label>
+                    <label class="space-y-2">
+                        <span class="text-sm font-medium dark:text-white">Target amount</span>
+                        <input id="goal-target-amount" type="number" min="0.01" step="0.01" placeholder="0.00" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500">
+                    </label>
+                    <label class="space-y-2">
+                        <span class="text-sm font-medium dark:text-white">Current saved</span>
+                        <input id="goal-current-amount" type="number" min="0" step="0.01" placeholder="0.00" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500">
+                    </label>
+                    <label class="space-y-2">
+                        <span class="text-sm font-medium dark:text-white">Target date</span>
+                        <input id="goal-target-date" type="date" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                    </label>
+                    <label class="space-y-2 md:col-span-2">
+                        <span class="text-sm font-medium dark:text-white">Notes</span>
+                        <textarea id="goal-note" rows="3" placeholder="Optional details" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"></textarea>
+                    </label>
+                </div>
+
+                <div id="bill-fields" class="hidden grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <label class="space-y-2 md:col-span-2">
+                        <span class="text-sm font-medium dark:text-white">Bill name</span>
+                        <input id="bill-name" type="text" placeholder="Internet" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500">
+                    </label>
+                    <label class="space-y-2">
+                        <span class="text-sm font-medium dark:text-white">Amount</span>
+                        <input id="bill-amount" type="number" min="0.01" step="0.01" placeholder="0.00" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500">
+                    </label>
+                    <label class="space-y-2">
+                        <span class="text-sm font-medium dark:text-white">Due date</span>
+                        <input id="bill-due-date" type="date" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                    </label>
+                    <label class="space-y-2">
+                        <span class="text-sm font-medium dark:text-white">Frequency</span>
+                        <select id="bill-frequency" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                            <option value="monthly">Monthly</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="quarterly">Quarterly</option>
+                            <option value="yearly">Yearly</option>
+                            <option value="one-time">One-time</option>
+                        </select>
+                    </label>
+                    <label class="space-y-2">
+                        <span class="text-sm font-medium dark:text-white">Status</span>
+                        <select id="bill-status" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                            <option value="pending">Pending</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="paid">Paid</option>
+                            <option value="overdue">Overdue</option>
+                        </select>
+                    </label>
+                    <label class="space-y-2">
+                        <span class="text-sm font-medium dark:text-white">Autopay</span>
+                        <select id="bill-autopay" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                            <option value="false">Manual</option>
+                            <option value="true">Autopay</option>
+                        </select>
+                    </label>
+                    <label class="space-y-2 md:col-span-2">
+                        <span class="text-sm font-medium dark:text-white">Notes</span>
+                        <textarea id="bill-note" rows="3" placeholder="Optional details" class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition-colors duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"></textarea>
+                    </label>
+                </div>
+
+                <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                    <button id="cancel-entry-modal" type="button" class="rounded-2xl border border-gray-200 px-4 py-3 text-sm font-medium text-gray-700 transition-colors duration-300 hover:bg-gray-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">Cancel</button>
+                    <button id="entry-submit" type="submit" class="rounded-2xl bg-primary px-4 py-3 text-sm font-medium text-white">Save Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
